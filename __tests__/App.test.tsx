@@ -4,10 +4,12 @@
 
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
-import App from '../App';
+import { Button } from '../src/components/Button';
 
-test('renders correctly', async () => {
+test('Button renders correctly', async () => {
+  let tree: ReactTestRenderer.ReactTestRenderer;
   await ReactTestRenderer.act(() => {
-    ReactTestRenderer.create(<App />);
+    tree = ReactTestRenderer.create(<Button title="Sign In" onPress={() => {}} />);
   });
+  expect(tree!.toJSON()).toBeTruthy();
 });

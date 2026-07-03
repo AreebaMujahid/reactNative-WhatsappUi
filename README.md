@@ -1,6 +1,8 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+This is a production-ready [**React Native**](https://reactnative.dev) application built with TypeScript and React Native CLI.
 
-# Getting Started
+> **Full setup guide:** See [SETUP.md](./SETUP.md) for complete installation, architecture, and best practices.
+
+# Quick Start
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
