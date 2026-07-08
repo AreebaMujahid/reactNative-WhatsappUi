@@ -4,3 +4,7 @@ export { Loader } from './Loader';
 export { EmptyState } from './EmptyState';
 export { Modal } from './Modal';
 export { Header } from './Header';
+export { Icon } from './Icon';
+export { Avatar } from './Avatar';
+export { Divider } from './Divider';
+export { ScreenHeader } from './ScreenHeader';

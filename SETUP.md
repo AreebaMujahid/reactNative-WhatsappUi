@@ -112,7 +112,7 @@ npm install @react-native-firebase/app @react-native-firebase/messaging @notifee
 ### Media
 
 ```bash
-npm install react-native-image-picker react-native-document-picker
+npm install react-native-image-picker
 ```
 
 ### Utilities

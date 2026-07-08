@@ -5,26 +5,30 @@ import type {
   AuthStackParamList,
   MainTabParamList,
   RootStackParamList,
+  SettingsStackParamList,
 } from '@/types/navigation';
 
 export type {
   AuthStackParamList,
   MainTabParamList,
   RootStackParamList,
+  SettingsStackParamList,
 } from '@/types/navigation';
 
 export type SplashScreenProps = NativeStackScreenProps<RootStackParamList, 'Splash'>;
 export type LoginScreenProps = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 export type RegisterScreenProps = NativeStackScreenProps<AuthStackParamList, 'Register'>;
-export type HomeScreenProps = CompositeScreenProps<
-  BottomTabScreenProps<MainTabParamList, 'Home'>,
-  NativeStackScreenProps<RootStackParamList>
+export type HomeScreenProps = Record<string, never>;
+export type ProfileScreenProps = Record<string, never>;
+export type SettingsMainScreenProps = CompositeScreenProps<
+  NativeStackScreenProps<SettingsStackParamList, 'SettingsMain'>,
+  CompositeScreenProps<
+    BottomTabScreenProps<MainTabParamList, 'Settings'>,
+    NativeStackScreenProps<RootStackParamList>
+  >
 >;
-export type ProfileScreenProps = CompositeScreenProps<
-  BottomTabScreenProps<MainTabParamList, 'Profile'>,
-  NativeStackScreenProps<RootStackParamList>
->;
-export type SettingsScreenProps = CompositeScreenProps<
-  BottomTabScreenProps<MainTabParamList, 'Settings'>,
-  NativeStackScreenProps<RootStackParamList>
+export type SettingsScreenProps = SettingsMainScreenProps;
+export type SettingsDetailScreenProps = NativeStackScreenProps<
+  SettingsStackParamList,
+  Exclude<keyof SettingsStackParamList, 'SettingsMain'>
 >;

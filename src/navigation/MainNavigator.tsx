@@ -1,31 +1,45 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { HomeScreen } from '@/screens/Home';
-import { ProfileScreen } from '@/screens/Profile';
-import { SettingsScreen } from '@/screens/Settings';
+import { SettingsNavigator } from './SettingsNavigator';
+import { PlaceholderTabScreen } from './PlaceholderTabScreen';
 import { colors } from '@/theme';
 import type { MainTabParamList } from './types';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
+const TAB_ICONS: Record<keyof MainTabParamList, string> = {
+  Status: 'circle-outline',
+  Calls: 'phone-outline',
+  Camera: 'camera-outline',
+  Chats: 'message-text-outline',
+  Settings: 'cog-outline',
+};
+
+const renderTabIcon = (
+  routeName: keyof MainTabParamList,
+  color: string,
+  size: number,
+) => <Icon name={TAB_ICONS[routeName]} size={size} color={color} />;
+
 export const MainNavigator = () => (
   <Tab.Navigator
+    initialRouteName="Settings"
     screenOptions={({ route }) => ({
       headerShown: false,
-      tabBarActiveTintColor: colors.primary,
-      tabBarInactiveTintColor: colors.textSecondary,
-      tabBarIcon: ({ color, size }) => {
-        const icons: Record<keyof MainTabParamList, string> = {
-          Home: 'home-outline',
-          Profile: 'account-outline',
-          Settings: 'cog-outline',
-        };
-        return <Icon name={icons[route.name]} size={size} color={color} />;
-      },
+      tabBarActiveTintColor: colors.tabActive,
+      tabBarInactiveTintColor: colors.tabInactive,
+      tabBarStyle: { backgroundColor: colors.surface },
+      tabBarIcon: ({ color, size }) => renderTabIcon(route.name, color, size),
     })}>
-    <Tab.Screen name="Home" component={HomeScreen} />
-    <Tab.Screen name="Profile" component={ProfileScreen} />
-    <Tab.Screen name="Settings" component={SettingsScreen} />
+    <Tab.Screen name="Status" component={PlaceholderTabScreen} />
+    <Tab.Screen name="Calls" component={PlaceholderTabScreen} />
+    <Tab.Screen name="Camera" component={PlaceholderTabScreen} />
+    <Tab.Screen name="Chats" component={PlaceholderTabScreen} />
+    <Tab.Screen
+      name="Settings"
+      component={SettingsNavigator}
+      options={{ headerShown: false }}
+    />
   </Tab.Navigator>
 );

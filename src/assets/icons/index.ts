@@ -1,0 +1,9 @@
+export { default as AccountIcon } from './AccountIcon.svg';
+export { default as ChatIcon } from './ChatIcon.svg';
+export { default as NotificationIcon } from './NotificationIcon.svg';
+export { default as HelpIcon } from './HelpIcon.svg';
+export { default as StarIcon } from './StarIcon.svg';
+export { default as WebDesktopIcon } from './WebDesktopIcon.svg';
+export { default as DataStorageIcon } from './DataStorageIcon.svg';
+export { default as HeartIcon } from './HeartIcon.svg';
+export { default as ChevronRightIcon } from './ChevronRightIcon.svg';

@@ -10,4 +10,5 @@ export type {
   AuthStackParamList,
   MainTabParamList,
   RootStackParamList,
+  SettingsStackParamList,
 } from './navigation';

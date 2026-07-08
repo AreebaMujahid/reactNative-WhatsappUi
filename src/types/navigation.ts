@@ -10,10 +10,24 @@ export type AuthStackParamList = {
   Register: undefined;
 };
 
+export type SettingsStackParamList = {
+  SettingsMain: undefined;
+  StarredMessages: undefined;
+  WhatsAppWeb: undefined;
+  Account: undefined;
+  Chats: undefined;
+  Notifications: undefined;
+  DataStorage: undefined;
+  Help: undefined;
+  TellAFriend: undefined;
+};
+
 export type MainTabParamList = {
-  Home: undefined;
-  Profile: undefined;
-  Settings: undefined;
+  Status: undefined;
+  Calls: undefined;
+  Camera: undefined;
+  Chats: undefined;
+  Settings: NavigatorScreenParams<SettingsStackParamList>;
 };
 
 export type RootStackParamList = {
@@ -34,6 +48,16 @@ export type AuthStackScreenProps<T extends keyof AuthStackParamList> =
 export type MainTabScreenProps<T extends keyof MainTabParamList> = CompositeScreenProps<
   BottomTabScreenProps<MainTabParamList, T>,
   RootStackScreenProps<keyof RootStackParamList>
+>;
+
+export type SettingsMainScreenProps = CompositeScreenProps<
+  NativeStackScreenProps<SettingsStackParamList, 'SettingsMain'>,
+  MainTabScreenProps<'Settings'>
+>;
+
+export type SettingsDetailScreenProps = NativeStackScreenProps<
+  SettingsStackParamList,
+  keyof Omit<SettingsStackParamList, 'SettingsMain'>
 >;
 
 declare global {

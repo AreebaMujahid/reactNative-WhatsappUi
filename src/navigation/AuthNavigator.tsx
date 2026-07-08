@@ -1,7 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { LoginScreen } from '@/screens/Login';
-import { RegisterScreen } from '@/screens/Register';
+import { LoginScreen } from '@/features/Login';
+import { RegisterScreen } from '@/features/Register';
 import type { AuthStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
