@@ -4,6 +4,7 @@ import type { CompositeScreenProps } from '@react-navigation/native';
 import type {
   AuthStackParamList,
   MainTabParamList,
+  MainTabScreenProps,
   RootStackParamList,
   SettingsStackParamList,
 } from '@/types/navigation';
@@ -32,3 +33,4 @@ export type SettingsDetailScreenProps = NativeStackScreenProps<
   SettingsStackParamList,
   Exclude<keyof SettingsStackParamList, 'SettingsMain'>
 >;
+export type CallsScreenProps = MainTabScreenProps<'Calls'>;

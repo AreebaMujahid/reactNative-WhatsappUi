@@ -60,6 +60,8 @@ export type SettingsDetailScreenProps = NativeStackScreenProps<
   keyof Omit<SettingsStackParamList, 'SettingsMain'>
 >;
 
+export type CallsScreenProps = MainTabScreenProps<'Calls'>;
+
 declare global {
   namespace ReactNavigation {
     interface RootParamList extends RootStackParamList {}

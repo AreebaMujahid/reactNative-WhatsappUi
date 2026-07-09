@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { SettingsNavigator } from './SettingsNavigator';
 import { PlaceholderTabScreen } from './PlaceholderTabScreen';
+import { CallsScreen } from '@/features/calls';
 import { colors } from '@/theme';
 import type { MainTabParamList } from './types';
 
@@ -33,7 +34,7 @@ export const MainNavigator = () => (
       tabBarIcon: ({ color, size }) => renderTabIcon(route.name, color, size),
     })}>
     <Tab.Screen name="Status" component={PlaceholderTabScreen} />
-    <Tab.Screen name="Calls" component={PlaceholderTabScreen} />
+    <Tab.Screen name="Calls" component={CallsScreen} />
     <Tab.Screen name="Camera" component={PlaceholderTabScreen} />
     <Tab.Screen name="Chats" component={PlaceholderTabScreen} />
     <Tab.Screen
