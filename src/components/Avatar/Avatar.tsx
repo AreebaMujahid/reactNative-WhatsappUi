@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { Image, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { colors, typography } from '@/theme';
 
 const AVATAR_SIZES = {
@@ -17,7 +17,7 @@ export interface AvatarProps {
   style?: ViewStyle;
 }
 
-export const Avatar = memo<AvatarProps>(({ name, size = 'md', style }) => {
+export const Avatar = memo<AvatarProps>(({ name, imageUri, size = 'md', style }) => {
   const dimension = AVATAR_SIZES[size];
   const initial = name.charAt(0).toUpperCase();
 
@@ -30,7 +30,15 @@ export const Avatar = memo<AvatarProps>(({ name, size = 'md', style }) => {
       ]}
       accessibilityRole="image"
       accessibilityLabel={`${name} avatar`}>
-      <Text style={[styles.initial, { fontSize: dimension * 0.4 }]}>{initial}</Text>
+      {imageUri ? (
+        <Image
+          source={{ uri: imageUri }}
+          style={{ width: dimension, height: dimension, borderRadius: dimension / 2 }}
+          resizeMode="cover"
+        />
+      ) : (
+        <Text style={[styles.initial, { fontSize: dimension * 0.4 }]}>{initial}</Text>
+      )}
     </View>
   );
 });
